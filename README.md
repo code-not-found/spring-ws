@@ -28,7 +28,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
 | [Spring WS Hello World Example](spring-ws-hello-world/README.md) | Create a SOAP web service endpoint and client from a WSDL, using Spring Boot auto-configuration | Up to date |
-| [Spring WS WSDL URL Redirect Example](spring-ws-wsdl-url-redirect/README.md) | Make the WSDL available at the `?wsdl` address that many SOAP tools expect | Being updated |
+| [Spring WS WSDL URL Redirect Example](spring-ws-wsdl-url-redirect/README.md) | Make the WSDL available at the `?wsdl` address that many SOAP tools expect | Up to date |
 
 ### SOAP Headers
 
