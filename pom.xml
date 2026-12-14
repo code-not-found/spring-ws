@@ -21,6 +21,7 @@
     <module>spring-ws-hello-world</module>
     <module>spring-ws-wsdl-url-redirect</module>
     <module>spring-ws-soapaction-header</module>
+    <module>spring-ws-soap-header</module>
   </modules>
 
 </project>
