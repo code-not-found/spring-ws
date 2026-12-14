@@ -63,6 +63,9 @@ jobs:
 
       - name: Analyze with SonarQube Cloud
         if: env.SONAR_TOKEN != ''
+        # - generated-sources: the JAXB classes generated from the WSDLs are not our code
+        # - cpd.exclusions: every tutorial is a standalone copy that builds on the previous one, so
+        #   the code is duplicated between tutorials on purpose
         run: >
           ./mvnw -B -ntp
           org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar
@@ -70,4 +73,5 @@ jobs:
           -Dsonar.organization=code-not-found
           -Dsonar.projectKey=code-not-found_spring-ws
           -Dsonar.exclusions=**/generated-sources/**
+          -Dsonar.cpd.exclusions=**/*
           -Dsonar.coverage.exclusions=**/*Application.java,.github/**
