@@ -2,7 +2,6 @@ package com.codenotfound.ws.client;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import java.io.IOException;
 import java.net.URI;
 
 import org.springframework.ws.WebServiceMessage;
@@ -15,15 +14,13 @@ public class SoapActionMatcher implements RequestMatcher {
   private final String expectedSoapAction;
 
   public SoapActionMatcher(String expectedSoapAction) {
+    // a SOAPAction is sent between double quotes
     this.expectedSoapAction = SoapUtils.escapeAction(expectedSoapAction);
   }
 
   @Override
-  public void match(URI uri, WebServiceMessage webServiceMessage)
-      throws IOException, AssertionError {
-    assertThat(webServiceMessage).isInstanceOf(SoapMessage.class);
-
-    SoapMessage soapMessage = (SoapMessage) webServiceMessage;
-    assertThat(soapMessage.getSoapAction()).isEqualTo(expectedSoapAction);
+  public void match(URI uri, WebServiceMessage request) {
+    assertThat(request).isInstanceOf(SoapMessage.class);
+    assertThat(((SoapMessage) request).getSoapAction()).isEqualTo(expectedSoapAction);
   }
 }

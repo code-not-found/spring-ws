@@ -34,7 +34,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
-| [Spring WS SOAPAction Header Example](spring-ws-soapaction-header/README.md) | Set the SOAPAction header on the client and route requests on it in the endpoint | Being updated |
+| [Spring WS SOAPAction Header Example](spring-ws-soapaction-header/README.md) | Set the SOAPAction header on the client and route requests on it in the endpoint | Up to date |
 | [Spring WS SOAP Header Example](spring-ws-soap-header/README.md) | Add a custom SOAP header to a request and read it in the endpoint | Being updated |
 
 ### Testing
