@@ -2,10 +2,6 @@ package com.codenotfound.ws.endpoint;
 
 import java.math.BigInteger;
 
-import javax.xml.bind.JAXBContext;
-import javax.xml.bind.JAXBElement;
-import javax.xml.bind.Unmarshaller;
-
 import org.example.ticketagent.ListFlightsSoapHeaders;
 import org.example.ticketagent.ObjectFactory;
 import org.example.ticketagent.TFlightsResponse;
@@ -19,44 +15,39 @@ import org.springframework.ws.server.endpoint.annotation.ResponsePayload;
 import org.springframework.ws.soap.SoapHeaderElement;
 import org.springframework.ws.soap.server.endpoint.annotation.SoapHeader;
 
+import jakarta.xml.bind.JAXB;
+import jakarta.xml.bind.JAXBElement;
+
 @Endpoint
 public class TicketAgentEndpoint {
 
+  private static final String NAMESPACE_URI = "http://example.org/TicketAgent.xsd";
+
+  private static final String GOLD_CLIENT_ID = "abc123";
+
   private static final Logger LOGGER = LoggerFactory.getLogger(TicketAgentEndpoint.class);
 
-  @SuppressWarnings("unchecked")
-  @PayloadRoot(namespace = "http://example.org/TicketAgent.xsd", localPart = "listFlightsRequest")
+  @PayloadRoot(namespace = NAMESPACE_URI, localPart = "listFlightsRequest")
   @ResponsePayload
   public JAXBElement<TFlightsResponse> listFlights(
-      @RequestPayload JAXBElement<TListFlights> request, @SoapHeader(
-          value = "{http://example.org/TicketAgent.xsd}listFlightsSoapHeaders") SoapHeaderElement soapHeaderElement) {
-    String clientId = "unknown";
-
-    try {
-      // create an unmarshaller
-      JAXBContext context = JAXBContext.newInstance(ObjectFactory.class);
-      Unmarshaller unmarshaller = context.createUnmarshaller();
-
-      // unmarshal the header from the specified source
-      JAXBElement<ListFlightsSoapHeaders> headers =
-          (JAXBElement<ListFlightsSoapHeaders>) unmarshaller
-              .unmarshal(soapHeaderElement.getSource());
-
-      // get the header values
-      ListFlightsSoapHeaders requestSoapHeaders = headers.getValue();
-      clientId = requestSoapHeaders.getClientId();
-    } catch (Exception e) {
-      LOGGER.error("error during unmarshalling of the SOAP headers", e);
-    }
-
+      @RequestPayload JAXBElement<TListFlights> request,
+      @SoapHeader("{" + NAMESPACE_URI + "}listFlightsSoapHeaders") SoapHeaderElement header) {
     ObjectFactory factory = new ObjectFactory();
     TFlightsResponse tFlightsResponse = factory.createTFlightsResponse();
     tFlightsResponse.getFlightNumber().add(BigInteger.valueOf(101));
 
-    // add an extra flightNumber in the case of a clientId == abc123
-    if ("abc123".equals(clientId)) {
-      LOGGER.info("clientId == abc123");
-      tFlightsResponse.getFlightNumber().add(BigInteger.valueOf(202));
+    // the header element is null when the SOAP header of the request does not contain it
+    if (header != null) {
+      String clientId =
+          JAXB.unmarshal(header.getSource(), ListFlightsSoapHeaders.class).getClientId();
+      LOGGER.info("Endpoint received clientId={}", clientId);
+
+      // our gold client gets an extra flight
+      if (GOLD_CLIENT_ID.equals(clientId)) {
+        tFlightsResponse.getFlightNumber().add(BigInteger.valueOf(202));
+      }
+    } else {
+      LOGGER.info("Endpoint received no listFlightsSoapHeaders");
     }
 
     return factory.createListFlightsResponse(tFlightsResponse);

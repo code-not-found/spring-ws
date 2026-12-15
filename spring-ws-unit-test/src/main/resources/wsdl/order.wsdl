@@ -118,7 +118,7 @@
     <wsdl:service name="Order_Service">
         <wsdl:documentation>Order service</wsdl:documentation>
         <wsdl:port name="Order_Port" binding="tns:Order_SoapBinding">
-            <soap:address location="http://localhost:9090/codenotfound/ws/order" />
+            <soap:address location="http://localhost:8080/codenotfound/ws/order" />
         </wsdl:port>
     </wsdl:service>
 

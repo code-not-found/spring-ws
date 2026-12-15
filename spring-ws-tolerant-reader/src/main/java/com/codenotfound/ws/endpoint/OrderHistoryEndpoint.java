@@ -3,7 +3,6 @@ package com.codenotfound.ws.endpoint;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ws.server.endpoint.annotation.Endpoint;
-import org.springframework.ws.server.endpoint.annotation.Namespace;
 import org.springframework.ws.server.endpoint.annotation.PayloadRoot;
 import org.springframework.ws.server.endpoint.annotation.ResponsePayload;
 import org.springframework.ws.server.endpoint.annotation.XPathParam;
@@ -19,31 +18,28 @@ public class OrderHistoryEndpoint {
 
   private static final Logger LOGGER = LoggerFactory.getLogger(OrderHistoryEndpoint.class);
 
-  private static final String userIdXPath = "//*[local-name()='userId']";
-
   @PayloadRoot(namespace = "http://codenotfound.com/types/orderhistory",
       localPart = "getOrderHistoryRequest")
-  @Namespace(prefix = "oh", uri = "http://codenotfound.com/types/orderhistory")
   @ResponsePayload
-  public GetOrderHistoryResponse getOrderHistory(@XPathParam(userIdXPath) String userId) {
-    LOGGER.info("received request for order history of userId='{}'", userId);
+  public GetOrderHistoryResponse getOrderHistory(
+      // only take the userId, wherever it is in the request
+      @XPathParam("//*[local-name()='userId']") String userId) {
+    LOGGER.info("Endpoint received request for userId={}", userId);
 
-    // fetch the order history for the received user
+    // a real service would look up the orders of the user
     ObjectFactory factory = new ObjectFactory();
-    OrderListType orderListType = factory.createOrderListType();
-
+    OrderListType orderList = factory.createOrderListType();
     for (int i = 0; i < 3; i++) {
-      OrderType orderType = factory.createOrderType();
-      orderType.setOrderId("order" + i);
-      orderListType.getOrder().add(orderType);
+      OrderType order = factory.createOrderType();
+      order.setOrderId("order" + i);
+      orderList.getOrder().add(order);
     }
 
-    OrderHistoryType orderHistoryType = factory.createOrderHistoryType();
-    orderHistoryType.setOrderList(orderListType);
+    OrderHistoryType orderHistory = factory.createOrderHistoryType();
+    orderHistory.setOrderList(orderList);
 
-    GetOrderHistoryResponse result = factory.createGetOrderHistoryResponse();
-    result.setOrderHistory(orderHistoryType);
-
-    return result;
+    GetOrderHistoryResponse response = factory.createGetOrderHistoryResponse();
+    response.setOrderHistory(orderHistory);
+    return response;
   }
 }

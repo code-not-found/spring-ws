@@ -8,28 +8,24 @@ import org.springframework.ws.WebServiceMessage;
 import org.springframework.ws.WebServiceMessageFactory;
 import org.springframework.ws.soap.SoapMessage;
 import org.springframework.ws.test.server.RequestCreator;
-import org.springframework.ws.test.support.creator.PayloadMessageCreator;
+import org.springframework.ws.test.server.RequestCreators;
 
 public class SoapActionCreator implements RequestCreator {
 
-  private final Source payload;
+  private final RequestCreator payloadCreator;
 
   private final String soapAction;
 
   public SoapActionCreator(Source payload, String soapAction) {
-    this.payload = payload;
+    this.payloadCreator = RequestCreators.withPayload(payload);
     this.soapAction = soapAction;
   }
 
   @Override
-  public WebServiceMessage createRequest(WebServiceMessageFactory webServiceMessageFactory)
+  public WebServiceMessage createRequest(WebServiceMessageFactory messageFactory)
       throws IOException {
-    WebServiceMessage webServiceMessage =
-        new PayloadMessageCreator(payload).createMessage(webServiceMessageFactory);
-
-    SoapMessage soapMessage = (SoapMessage) webServiceMessage;
-    soapMessage.setSoapAction(soapAction);
-
-    return webServiceMessage;
+    SoapMessage request = (SoapMessage) payloadCreator.createRequest(messageFactory);
+    request.setSoapAction(soapAction);
+    return request;
   }
 }

@@ -1,5 +1,11 @@
 package com.codenotfound.ws.client;
 
+import java.time.Duration;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.http.client.HttpClientSettings;
+import org.springframework.boot.webservices.client.WebServiceMessageSenderFactory;
+import org.springframework.boot.webservices.client.WebServiceTemplateBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.oxm.jaxb.Jaxb2Marshaller;
@@ -12,29 +18,20 @@ public class ClientConfig {
   Jaxb2Marshaller jaxb2Marshaller() {
     Jaxb2Marshaller jaxb2Marshaller = new Jaxb2Marshaller();
     jaxb2Marshaller.setContextPath("org.example.ticketagent");
-
     return jaxb2Marshaller;
   }
 
   @Bean
-  public WebServiceTemplate webServiceTemplate() {
-    WebServiceTemplate webServiceTemplate = new WebServiceTemplate();
-    webServiceTemplate.setMarshaller(jaxb2Marshaller());
-    webServiceTemplate.setUnmarshaller(jaxb2Marshaller());
-    webServiceTemplate.setDefaultUri(
-        "http://localhost:8080/codenotfound/ws/helloworld");
-    webServiceTemplate
-        .setMessageSender(httpUrlConnectionMessageSenderTimeout());
+  WebServiceTemplate webServiceTemplate(WebServiceTemplateBuilder builder,
+      Jaxb2Marshaller jaxb2Marshaller, @Value("${app.ticketagent.uri}") String uri,
+      @Value("${app.ticketagent.connect-timeout}") Duration connectTimeout,
+      @Value("${app.ticketagent.read-timeout}") Duration readTimeout) {
+    HttpClientSettings settings =
+        HttpClientSettings.defaults().withTimeouts(connectTimeout, readTimeout);
 
-    return webServiceTemplate;
-  }
-
-  @Bean
-  public HttpUrlConnectionMessageSenderTimeout httpUrlConnectionMessageSenderTimeout() {
-    HttpUrlConnectionMessageSenderTimeout httpUrlConnectionMessageSenderTimeout =
-        new HttpUrlConnectionMessageSenderTimeout();
-    httpUrlConnectionMessageSenderTimeout.setTimeout(2000);
-
-    return httpUrlConnectionMessageSenderTimeout;
+    return builder.setMarshaller(jaxb2Marshaller).setUnmarshaller(jaxb2Marshaller)
+        .setDefaultUri(uri)
+        // send the messages with an HTTP client that uses the timeouts
+        .httpMessageSenderFactory(WebServiceMessageSenderFactory.http(settings)).build();
   }
 }

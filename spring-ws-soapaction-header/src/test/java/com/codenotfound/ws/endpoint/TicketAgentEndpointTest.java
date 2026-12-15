@@ -1,46 +1,46 @@
 package com.codenotfound.ws.endpoint;
 
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.springframework.ws.test.server.RequestCreators.withPayload;
 import static org.springframework.ws.test.server.ResponseMatchers.payload;
 
 import javax.xml.transform.Source;
 
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.ApplicationContext;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.boot.webservices.test.autoconfigure.server.WebServiceServerTest;
 import org.springframework.ws.test.server.MockWebServiceClient;
 import org.springframework.xml.transform.StringSource;
 
-@RunWith(SpringRunner.class)
-@SpringBootTest
-public class TicketAgentEndpointTest {
+// the mock client logs a stack trace when no endpoint is found: the second test expects that
+@WebServiceServerTest(value = TicketAgentEndpoint.class,
+    properties = "logging.level.org.springframework.ws.test.server.MockWebServiceClient=OFF")
+class TicketAgentEndpointTest {
+
+  private static final Source REQUEST_PAYLOAD = new StringSource(
+      "<ns2:listFlightsRequest xmlns:ns2=\"http://example.org/TicketAgent.xsd\"/>");
 
   @Autowired
-  private ApplicationContext applicationContext;
+  private MockWebServiceClient mockWebServiceClient;
 
-  private MockWebServiceClient mockClient;
+  @Test
+  void testListFlights() {
+    Source responsePayload = new StringSource(
+        "<ns2:listFlightsResponse xmlns:ns2=\"http://example.org/TicketAgent.xsd\">"
+            + "<flightNumber>101</flightNumber>"
+            + "</ns2:listFlightsResponse>");
 
-  @Before
-  public void createClient() {
-    mockClient = MockWebServiceClient.createClient(applicationContext);
+    mockWebServiceClient
+        .sendRequest(
+            new SoapActionCreator(REQUEST_PAYLOAD, TicketAgentEndpoint.LIST_FLIGHTS_SOAP_ACTION))
+        .andExpect(payload(responsePayload));
   }
 
   @Test
-  public void testListFlights() {
-    Source requestPayload =
-        new StringSource("<ns3:listFlightsRequest xmlns:ns3=\"http://example.org/TicketAgent.xsd\">"
-            + "</ns3:listFlightsRequest>");
-
-    Source responsePayload =
-        new StringSource("<v1:listFlightsResponse xmlns:v1=\"http://example.org/TicketAgent.xsd\">"
-            + "<flightNumber>101</flightNumber>" + "</v1:listFlightsResponse>");
-
-    mockClient
-        .sendRequest(
-            new SoapActionCreator(requestPayload, "http://example.com/TicketAgent/listFlights"))
-        .andExpect(payload(responsePayload));
+  void testListFlightsWithoutSoapAction() {
+    // without the SOAPAction, the same payload does not match any endpoint method
+    assertThatThrownBy(() -> mockWebServiceClient.sendRequest(withPayload(REQUEST_PAYLOAD)))
+        .isInstanceOf(AssertionError.class)
+        .hasMessageStartingWith("No endpoint can be found for request");
   }
 }

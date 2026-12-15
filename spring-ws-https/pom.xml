@@ -1,62 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
-
-  <groupId>com.codenotfound</groupId>
-  <artifactId>spring-ws-https</artifactId>
-  <version>0.0.1-SNAPSHOT</version>
-  <packaging>jar</packaging>
-
-  <name>spring-ws-https</name>
-  <description>Spring WS - HTTPS Client Server Example</description>
-  <url>https://www.codenotfound.com/spring-ws/</url>
 
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>1.5.9.RELEASE</version>
+    <version>4.2.0</version>
+    <relativePath /> <!-- lookup parent from repository -->
   </parent>
 
+  <groupId>com.codenotfound</groupId>
+  <artifactId>spring-ws-https</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+
+  <name>spring-ws-https</name>
+  <description>Spring WS HTTPS Example</description>
+  <url>https://github.com/code-not-found/spring-ws/tree/master/spring-ws-https</url>
+
   <properties>
-    <java.version>1.8</java.version>
-    <maven-jaxb2-plugin.version>0.13.3</maven-jaxb2-plugin.version>
+    <java.version>25</java.version>
+    <jaxb-maven-plugin.version>4.0.16</jaxb-maven-plugin.version>
   </properties>
 
   <dependencies>
-    <!-- spring-boot -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-web-services</artifactId>
+      <artifactId>spring-boot-starter-webservices</artifactId>
     </dependency>
+
     <dependency>
       <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-test</artifactId>
+      <artifactId>spring-boot-starter-webservices-test</artifactId>
       <scope>test</scope>
-    </dependency>
-    <!-- spring-ws -->
-    <dependency>
-      <groupId>org.springframework.ws</groupId>
-      <artifactId>spring-ws-security</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework.ws</groupId>
-      <artifactId>spring-ws-support</artifactId>
     </dependency>
   </dependencies>
 
   <build>
     <plugins>
-      <!-- spring-boot-maven-plugin -->
       <plugin>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-maven-plugin</artifactId>
       </plugin>
-      <!-- maven-jaxb2-plugin -->
       <plugin>
-        <groupId>org.jvnet.jaxb2.maven2</groupId>
-        <artifactId>maven-jaxb2-plugin</artifactId>
-        <version>${maven-jaxb2-plugin.version}</version>
+        <groupId>org.jvnet.jaxb</groupId>
+        <artifactId>jaxb-maven-plugin</artifactId>
+        <version>${jaxb-maven-plugin.version}</version>
         <executions>
           <execution>
             <goals>
@@ -65,7 +54,7 @@
           </execution>
         </executions>
         <configuration>
-          <schemaDirectory>${project.basedir}/src/main/resources/wsdl</schemaDirectory>
+          <schemaDirectory>src/main/resources/wsdl</schemaDirectory>
           <schemaIncludes>
             <include>*.wsdl</include>
           </schemaIncludes>
@@ -73,4 +62,19 @@
       </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <profile>
+      <!-- hides JVM warnings in the test output that are not caused by our code: the Mockito agent
+        being loaded dynamically and the class data sharing warning it causes -->
+      <id>quiet-tests</id>
+      <activation>
+        <jdk>[24,)</jdk>
+      </activation>
+      <properties>
+        <argLine>-Xshare:off -XX:+EnableDynamicAgentLoading</argLine>
+      </properties>
+    </profile>
+  </profiles>
+
 </project>

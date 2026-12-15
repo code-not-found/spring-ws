@@ -4,102 +4,82 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.ws.test.client.RequestMatchers.payload;
 import static org.springframework.ws.test.client.ResponseCreators.withPayload;
 
-import java.io.IOException;
-
 import javax.xml.transform.Source;
 
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.junit4.SpringRunner;
-import org.springframework.ws.client.core.WebServiceTemplate;
+import org.springframework.boot.webservices.test.autoconfigure.client.WebServiceClientTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.ws.test.client.MockWebServiceServer;
 import org.springframework.xml.transform.StringSource;
 
-import com.codenotfound.ws.model.OrderHistory;
+import com.codenotfound.ws.model.Order;
 
-@RunWith(SpringRunner.class)
-@SpringBootTest
-public class OrderHistoryClientTest {
+@WebServiceClientTest(OrderHistoryClient.class)
+@Import(ClientConfig.class)
+class OrderHistoryClientTest {
+
+  private static final Source REQUEST_PAYLOAD = new StringSource(
+      "<oh:getOrderHistoryRequest xmlns:oh=\"http://codenotfound.com/types/orderhistory\">"
+          + "<oh:userId>abc123</oh:userId>"
+          + "</oh:getOrderHistoryRequest>");
 
   @Autowired
   private OrderHistoryClient orderHistoryClient;
 
   @Autowired
-  private WebServiceTemplate webServiceTemplate;
-
   private MockWebServiceServer mockWebServiceServer;
 
-  @Before
-  public void createServer() {
-    mockWebServiceServer = MockWebServiceServer.createServer(webServiceTemplate);
-  }
-
-  @Test
-  public void testGetOrderHistory() throws IOException {
-    Source requestPayload = new StringSource(
-        "<ns1:getOrderHistoryRequest xmlns:ns1=\"http://codenotfound.com/types/orderhistory\">"
-            + "<ns1:userId>abc123</ns1:userId>" + "</ns1:getOrderHistoryRequest>");
-
-    Source responsePayload = new StringSource(
-        "<ns1:getOrderHistoryResponse xmlns:ns1=\"http://codenotfound.com/types/orderhistory\">"
-            + "<ns1:orderHistory>" + "<ns1:orderList>"
-            + "<ns1:order><ns1:orderId>order1</ns1:orderId></ns1:order>"
-            + "<ns1:order><ns1:orderId>order2</ns1:orderId></ns1:order>"
-            + "<ns1:order><ns1:orderId>order3</ns1:orderId></ns1:order>" + "</ns1:orderList>"
-            + "</ns1:orderHistory>" + "</ns1:getOrderHistoryResponse>");
-
-    mockWebServiceServer.expect(payload(requestPayload)).andRespond(withPayload(responsePayload));
-
-    OrderHistory orderHistory = orderHistoryClient.getOrderHistory("abc123");
-    assertThat(orderHistory.getOrders().get(2).getOrderId()).isEqualTo("order3");
-
+  @AfterEach
+  void verify() {
     mockWebServiceServer.verify();
   }
 
   @Test
-  public void testGetOrderHistoryOnlyNeededElements() throws IOException {
-    Source requestPayload = new StringSource(
-        "<ns1:getOrderHistoryRequest xmlns:ns1=\"http://codenotfound.com/types/orderhistory\">"
-            + "<ns1:userId>def456</ns1:userId>" + "</ns1:getOrderHistoryRequest>");
-
+  void testGetOrderHistory() {
     Source responsePayload = new StringSource(
-        "<ns1:getOrderHistoryResponse xmlns:ns1=\"http://codenotfound.com/types/orderhistory\">"
-            + "<ns1:orderHistory>" + "<ns1:orderList>"
-            + "<ns1:order><ns1:orderId>order4</ns1:orderId><ns1:orderName>order-name-1</ns1:orderName></ns1:order>"
-            + "<ns1:order><ns1:orderId>order5</ns1:orderId><ns1:orderName>order-name-2</ns1:orderName></ns1:order>"
-            + "<ns1:order><ns1:orderId>order6</ns1:orderId><ns1:orderName>order-name-3</ns1:orderName></ns1:order>"
-            + "</ns1:orderList>" + "</ns1:orderHistory>" + "</ns1:getOrderHistoryResponse>");
+        "<oh:getOrderHistoryResponse xmlns:oh=\"http://codenotfound.com/types/orderhistory\">"
+            + "<oh:orderHistory><oh:orderList>"
+            + "<oh:order><oh:orderId>order1</oh:orderId></oh:order>"
+            + "<oh:order><oh:orderId>order2</oh:orderId></oh:order>"
+            + "</oh:orderList></oh:orderHistory>"
+            + "</oh:getOrderHistoryResponse>");
+    mockWebServiceServer.expect(payload(REQUEST_PAYLOAD)).andRespond(withPayload(responsePayload));
 
-    mockWebServiceServer.expect(payload(requestPayload)).andRespond(withPayload(responsePayload));
-
-    OrderHistory orderHistory = orderHistoryClient.getOrderHistory("def456");
-    assertThat(orderHistory.getOrders().get(2).getOrderId()).isEqualTo("order6");
-
-    mockWebServiceServer.verify();
+    assertThat(orderHistoryClient.getOrderHistory("abc123").orders())
+        .containsExactly(new Order("order1"), new Order("order2"));
   }
 
   @Test
-  public void testGetOrderHistoryMinimumAssumptions() throws IOException {
-    Source requestPayload = new StringSource(
-        "<ns1:getOrderHistoryRequest xmlns:ns1=\"http://codenotfound.com/types/orderhistory\">"
-            + "<ns1:userId>ghi789</ns1:userId>" + "</ns1:getOrderHistoryRequest>");
-
+  void testGetOrderHistoryOnlyNeededElements() {
+    // the service added an orderName element to each order
     Source responsePayload = new StringSource(
-        "<ns1:getOrderHistoryResponse xmlns:ns1=\"http://codenotfound.com/types/orderhistory\">"
-            + "<ns1:newWrapper>" + "<ns1:orderHistory>" + "<ns1:orderList>"
-            + "<ns1:order><ns1:orderId>order7</ns1:orderId></ns1:order>"
-            + "<ns1:order><ns1:orderId>order8</ns1:orderId></ns1:order>"
-            + "<ns1:order><ns1:orderId>order9</ns1:orderId></ns1:order>" + "</ns1:orderList>"
-            + "</ns1:orderHistory>" + "</ns1:newWrapper>" + "</ns1:getOrderHistoryResponse>");
+        "<oh:getOrderHistoryResponse xmlns:oh=\"http://codenotfound.com/types/orderhistory\">"
+            + "<oh:orderHistory><oh:orderList>"
+            + "<oh:order><oh:orderId>order1</oh:orderId><oh:orderName>book</oh:orderName></oh:order>"
+            + "<oh:order><oh:orderId>order2</oh:orderId><oh:orderName>pen</oh:orderName></oh:order>"
+            + "</oh:orderList></oh:orderHistory>"
+            + "</oh:getOrderHistoryResponse>");
+    mockWebServiceServer.expect(payload(REQUEST_PAYLOAD)).andRespond(withPayload(responsePayload));
 
-    mockWebServiceServer.expect(payload(requestPayload)).andRespond(withPayload(responsePayload));
+    assertThat(orderHistoryClient.getOrderHistory("abc123").orders())
+        .containsExactly(new Order("order1"), new Order("order2"));
+  }
 
-    OrderHistory orderHistory = orderHistoryClient.getOrderHistory("ghi789");
-    assertThat(orderHistory.getOrders().get(2).getOrderId()).isEqualTo("order9");
+  @Test
+  void testGetOrderHistoryMinimumAssumptions() {
+    // the service moved the order history into a new wrapper element
+    Source responsePayload = new StringSource(
+        "<oh:getOrderHistoryResponse xmlns:oh=\"http://codenotfound.com/types/orderhistory\">"
+            + "<oh:newWrapper><oh:orderHistory><oh:orderList>"
+            + "<oh:order><oh:orderId>order1</oh:orderId></oh:order>"
+            + "<oh:order><oh:orderId>order2</oh:orderId></oh:order>"
+            + "</oh:orderList></oh:orderHistory></oh:newWrapper>"
+            + "</oh:getOrderHistoryResponse>");
+    mockWebServiceServer.expect(payload(REQUEST_PAYLOAD)).andRespond(withPayload(responsePayload));
 
-    mockWebServiceServer.verify();
+    assertThat(orderHistoryClient.getOrderHistory("abc123").orders())
+        .containsExactly(new Order("order1"), new Order("order2"));
   }
 }

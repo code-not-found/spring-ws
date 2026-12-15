@@ -79,7 +79,7 @@
   <wsdl:service name="OrderHistory_Service">
     <wsdl:documentation>Order History service</wsdl:documentation>
     <wsdl:port name="OrderHistory_Port" binding="tns:OrderHistory_SoapBinding">
-      <soap:address location="http://localhost:9090/codenotfound/ws/orderhistory" />
+      <soap:address location="http://localhost:8080/codenotfound/ws/orderhistory" />
     </wsdl:port>
   </wsdl:service>
 

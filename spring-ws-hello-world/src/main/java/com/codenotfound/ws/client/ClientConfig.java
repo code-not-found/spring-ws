@@ -1,5 +1,7 @@
 package com.codenotfound.ws.client;
 
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.webservices.client.WebServiceTemplateBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.oxm.jaxb.Jaxb2Marshaller;
@@ -11,20 +13,14 @@ public class ClientConfig {
   @Bean
   Jaxb2Marshaller jaxb2Marshaller() {
     Jaxb2Marshaller jaxb2Marshaller = new Jaxb2Marshaller();
-    jaxb2Marshaller
-        .setContextPath("com.codenotfound.types.helloworld");
-
+    jaxb2Marshaller.setContextPath("com.codenotfound.types.helloworld");
     return jaxb2Marshaller;
   }
 
   @Bean
-  public WebServiceTemplate webServiceTemplate() {
-    WebServiceTemplate webServiceTemplate = new WebServiceTemplate();
-    webServiceTemplate.setMarshaller(jaxb2Marshaller());
-    webServiceTemplate.setUnmarshaller(jaxb2Marshaller());
-    webServiceTemplate.setDefaultUri(
-        "http://localhost:8080/codenotfound/ws/helloworld");
-
-    return webServiceTemplate;
+  WebServiceTemplate webServiceTemplate(WebServiceTemplateBuilder builder,
+      Jaxb2Marshaller jaxb2Marshaller, @Value("${app.helloworld.uri}") String uri) {
+    return builder.setMarshaller(jaxb2Marshaller).setUnmarshaller(jaxb2Marshaller)
+        .setDefaultUri(uri).build();
   }
 }
