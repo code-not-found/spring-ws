@@ -30,6 +30,7 @@
     <module>spring-ws-https</module>
     <module>spring-ws-mutual-authentication</module>
     <module>spring-ws-digital-signature</module>
+    <module>spring-ws-encryption</module>
   </modules>
 
 </project>
