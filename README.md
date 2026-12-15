@@ -10,9 +10,6 @@ Hands-on tutorials that get you up and running with [Spring Web Services](https:
 
 Every tutorial is a **self-contained Maven project** with detailed explanations, working source code and tests that prove it works. The explanation lives in the `README.md` of each folder, right next to the code it describes. Everything is built and tested on every change with **Spring Boot 4.2**, **Spring WS 5.1** and **Java 25**.
 
-> [!NOTE]
-> The tutorials are being updated from Spring Boot 1.5 and 2.x to Spring Boot 4.2. The ones marked _Being updated_ below still contain the old code.
-
 ## What is Spring WS?
 
 Spring Web Services (Spring-WS) is a Spring project focused on creating **document-driven web services**. It facilitates contract-first [SOAP](https://en.wikipedia.org/wiki/SOAP) service development, and allows for a number of ways to manipulate [XML](https://en.wikipedia.org/wiki/XML) payloads. With Spring Boot, the server and client side are auto-configured from a few properties.
@@ -25,46 +22,46 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 
 ### Basics
 
-| Tutorial | What you will learn | Status |
-| --- | --- | --- |
-| [Spring WS Hello World Example](spring-ws-hello-world/README.md) | Create a SOAP web service endpoint and client from a WSDL, using Spring Boot auto-configuration | Up to date |
-| [Spring WS WSDL URL Redirect Example](spring-ws-wsdl-url-redirect/README.md) | Make the WSDL available at the `?wsdl` address that many SOAP tools expect | Up to date |
+| Tutorial | What you will learn |
+| --- | --- |
+| [Spring WS Hello World Example](spring-ws-hello-world/README.md) | Create a SOAP web service endpoint and client from a WSDL, using Spring Boot auto-configuration |
+| [Spring WS WSDL URL Redirect Example](spring-ws-wsdl-url-redirect/README.md) | Make the WSDL available at the `?wsdl` address that many SOAP tools expect |
 
 ### SOAP Headers
 
-| Tutorial | What you will learn | Status |
-| --- | --- | --- |
-| [Spring WS SOAPAction Header Example](spring-ws-soapaction-header/README.md) | Set the SOAPAction header on the client and route requests on it in the endpoint | Up to date |
-| [Spring WS SOAP Header Example](spring-ws-soap-header/README.md) | Add a custom SOAP header to a request and read it in the endpoint | Up to date |
+| Tutorial | What you will learn |
+| --- | --- |
+| [Spring WS SOAPAction Header Example](spring-ws-soapaction-header/README.md) | Set the SOAPAction header on the client and route requests on it in the endpoint |
+| [Spring WS SOAP Header Example](spring-ws-soap-header/README.md) | Add a custom SOAP header to a request and read it in the endpoint |
 
 ### Testing
 
-| Tutorial | What you will learn | Status |
-| --- | --- | --- |
-| [Spring WS Unit Test Example](spring-ws-unit-test/README.md) | Test a client and an endpoint with the Spring WS mock server and client, and test them end to end | Up to date |
+| Tutorial | What you will learn |
+| --- | --- |
+| [Spring WS Unit Test Example](spring-ws-unit-test/README.md) | Test a client and an endpoint with the Spring WS mock server and client, and test them end to end |
 
 ### Client and Server Features
 
-| Tutorial | What you will learn | Status |
-| --- | --- | --- |
-| [Spring WS Log HTTP Headers Example](spring-ws-log-http-headers/README.md) | Log the HTTP headers of requests and responses with client and endpoint interceptors | Up to date |
-| [Spring WS Client Timeout Example](spring-ws-client-timeout/README.md) | Set a connect and read timeout on the client, and handle the timeout | Up to date |
-| [Spring WS Tolerant Reader Example](spring-ws-tolerant-reader/README.md) | Read only the data you need with XPath, so that client and endpoint keep working when the messages change | Up to date |
+| Tutorial | What you will learn |
+| --- | --- |
+| [Spring WS Log HTTP Headers Example](spring-ws-log-http-headers/README.md) | Log the HTTP headers of requests and responses with client and endpoint interceptors |
+| [Spring WS Client Timeout Example](spring-ws-client-timeout/README.md) | Set a connect and read timeout on the client, and handle the timeout |
+| [Spring WS Tolerant Reader Example](spring-ws-tolerant-reader/README.md) | Read only the data you need with XPath, so that client and endpoint keep working when the messages change |
 
 ### Transport Security
 
-| Tutorial | What you will learn | Status |
-| --- | --- | --- |
-| [Spring WS Basic Authentication Example](spring-ws-basic-authentication/README.md) | Secure an endpoint with HTTP basic authentication and send the credentials from the client | Up to date |
-| [Spring WS HTTPS Example](spring-ws-https/README.md) | Serve a web service over HTTPS and make the client trust the server certificate | Up to date |
-| [Spring WS Mutual Authentication Example](spring-ws-mutual-authentication/README.md) | Make the client authenticate itself with a certificate as well (mutual TLS) | Up to date |
+| Tutorial | What you will learn |
+| --- | --- |
+| [Spring WS Basic Authentication Example](spring-ws-basic-authentication/README.md) | Secure an endpoint with HTTP basic authentication and send the credentials from the client |
+| [Spring WS HTTPS Example](spring-ws-https/README.md) | Serve a web service over HTTPS and make the client trust the server certificate |
+| [Spring WS Mutual Authentication Example](spring-ws-mutual-authentication/README.md) | Make the client authenticate itself with a certificate as well (mutual TLS) |
 
 ### WS-Security
 
-| Tutorial | What you will learn | Status |
-| --- | --- | --- |
-| [Spring WS Digital Signature Example](spring-ws-digital-signature/README.md) | Sign SOAP messages and verify the signature with WS-Security | Up to date |
-| [Spring WS Encryption Example](spring-ws-encryption/README.md) | Encrypt and decrypt SOAP messages with WS-Security | Up to date |
+| Tutorial | What you will learn |
+| --- | --- |
+| [Spring WS Digital Signature Example](spring-ws-digital-signature/README.md) | Sign SOAP messages and verify the signature with WS-Security |
+| [Spring WS Encryption Example](spring-ws-encryption/README.md) | Encrypt and decrypt SOAP messages with WS-Security |
 
 ## Requirements
 
