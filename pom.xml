@@ -27,6 +27,7 @@
     <module>spring-ws-client-timeout</module>
     <module>spring-ws-tolerant-reader</module>
     <module>spring-ws-basic-authentication</module>
+    <module>spring-ws-https</module>
   </modules>
 
 </project>

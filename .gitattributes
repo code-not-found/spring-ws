@@ -3,3 +3,5 @@ mvnw text eol=lf
 # stored as-is (CRLF), exactly as the Maven wrapper and Dependabot write them
 *.cmd -text
 *.sh text eol=lf
+# key stores and trust stores are binary files
+*.p12 binary

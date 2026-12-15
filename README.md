@@ -56,7 +56,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
 | [Spring WS Basic Authentication Example](spring-ws-basic-authentication/README.md) | Secure an endpoint with HTTP basic authentication and send the credentials from the client | Up to date |
-| [Spring WS HTTPS Example](spring-ws-https/README.md) | Serve a web service over HTTPS and make the client trust the server certificate | Being updated |
+| [Spring WS HTTPS Example](spring-ws-https/README.md) | Serve a web service over HTTPS and make the client trust the server certificate | Up to date |
 | [Spring WS Mutual Authentication Example](spring-ws-mutual-authentication/README.md) | Make the client authenticate itself with a certificate as well (mutual TLS) | Being updated |
 
 ### WS-Security
