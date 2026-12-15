@@ -24,6 +24,7 @@
     <module>spring-ws-soap-header</module>
     <module>spring-ws-unit-test</module>
     <module>spring-ws-log-http-headers</module>
+    <module>spring-ws-client-timeout</module>
   </modules>
 
 </project>
