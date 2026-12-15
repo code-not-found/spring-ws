@@ -63,7 +63,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
-| [Spring WS Digital Signature Example](spring-ws-digital-signature/README.md) | Sign SOAP messages and verify the signature with WS-Security | Being updated |
+| [Spring WS Digital Signature Example](spring-ws-digital-signature/README.md) | Sign SOAP messages and verify the signature with WS-Security | Up to date |
 | [Spring WS Encryption Example](spring-ws-encryption/README.md) | Encrypt and decrypt SOAP messages with WS-Security | Being updated |
 
 ## Requirements

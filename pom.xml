@@ -29,6 +29,7 @@
     <module>spring-ws-basic-authentication</module>
     <module>spring-ws-https</module>
     <module>spring-ws-mutual-authentication</module>
+    <module>spring-ws-digital-signature</module>
   </modules>
 
 </project>
