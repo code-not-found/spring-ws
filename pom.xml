@@ -28,6 +28,7 @@
     <module>spring-ws-tolerant-reader</module>
     <module>spring-ws-basic-authentication</module>
     <module>spring-ws-https</module>
+    <module>spring-ws-mutual-authentication</module>
   </modules>
 
 </project>

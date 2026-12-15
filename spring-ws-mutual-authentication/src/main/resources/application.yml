@@ -1,19 +1,51 @@
-client:
-  default-uri: https://localhost:9443/codenotfound/ws/ticketagent
-  ssl:
-    key-store: classpath:jks/client-keystore.jks
-    key-store-password: client-keystore-p455w0rd
-    key-password: client-key-p455w0rd
-    trust-store: classpath:jks/client-truststore.jks
-    trust-store-password: client-truststore-p455w0rd
-
 server:
-  port: 9443
+  port: 8443
   ssl:
+    # the SSL bundle with the key store and trust store of the server
+    bundle: server
+    # the client must present a certificate that the server trusts
     client-auth: need
-    key-store: classpath:jks/server-keystore.jks
-    key-store-password: server-keystore-p455w0rd
-    key-alias: server-keypair
-    key-password: server-key-p455w0rd
-    trust-store: classpath:jks/server-truststore.jks
-    trust-store-password: server-truststore-p455w0rd
+
+spring:
+  webservices:
+    # base path of the Spring WS servlet: all web services are available under this path
+    path: /codenotfound/ws
+    # WSDL files to expose, each one at <path>/<file name>
+    wsdl-locations: classpath:/wsdl
+  ssl:
+    bundle:
+      jks:
+        server:
+          # the private key and certificate of the server
+          keystore:
+            location: classpath:ssl/server-keystore.p12
+            password: server-keystore-p455w0rd
+            type: PKCS12
+          # the certificate of the client
+          truststore:
+            location: classpath:ssl/server-truststore.p12
+            password: server-truststore-p455w0rd
+            type: PKCS12
+        client:
+          # the private key and certificate of the client
+          keystore:
+            location: classpath:ssl/client-keystore.p12
+            password: client-keystore-p455w0rd
+            type: PKCS12
+          # the certificate of the server
+          truststore:
+            location: classpath:ssl/client-truststore.p12
+            password: client-truststore-p455w0rd
+            type: PKCS12
+
+app:
+  ticketagent:
+    # address of the Ticket Agent web service, used by the client
+    uri: https://localhost:${server.port}/codenotfound/ws/ticketagent
+    # the SSL bundle with the key store and trust store of the client
+    ssl-bundle: client
+
+logging:
+  level:
+    root: WARN
+    com.codenotfound: INFO
