@@ -1,8 +1,19 @@
-client:
-  default-uri: http://localhost:9090/codenotfound/ws/orderhistory
-  xpath:
-    order: //*[local-name()='order']
-    order-id: .//*[local-name()='orderId']
-
 server:
-  port: 9090
+  port: 8080
+
+spring:
+  webservices:
+    # base path of the Spring WS servlet: all web services are available under this path
+    path: /codenotfound/ws
+    # WSDL files to expose, each one at <path>/<file name>
+    wsdl-locations: classpath:/wsdl
+
+app:
+  orderhistory:
+    # address of the Order History web service, used by the client
+    uri: http://localhost:${server.port}/codenotfound/ws/orderhistory
+
+logging:
+  level:
+    root: WARN
+    com.codenotfound: INFO

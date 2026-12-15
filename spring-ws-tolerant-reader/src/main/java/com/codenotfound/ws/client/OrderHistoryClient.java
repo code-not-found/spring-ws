@@ -1,20 +1,17 @@
 package com.codenotfound.ws.client;
 
-import java.io.IOException;
 import java.util.List;
 
+import javax.xml.transform.Source;
 import javax.xml.transform.dom.DOMResult;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.oxm.support.MarshallingSource;
 import org.springframework.stereotype.Component;
-import org.springframework.ws.WebServiceMessage;
 import org.springframework.ws.client.core.WebServiceTemplate;
-import org.springframework.ws.support.MarshallingUtils;
-import org.springframework.xml.xpath.NodeMapper;
 import org.springframework.xml.xpath.XPathExpression;
-import org.w3c.dom.Node;
+import org.springframework.xml.xpath.XPathExpressionFactory;
 
 import com.codenotfound.types.orderhistory.GetOrderHistoryRequest;
 import com.codenotfound.types.orderhistory.ObjectFactory;
@@ -26,44 +23,35 @@ public class OrderHistoryClient {
 
   private static final Logger LOGGER = LoggerFactory.getLogger(OrderHistoryClient.class);
 
-  @Autowired
-  private XPathExpression orderXPath;
-  @Autowired
-  private XPathExpression orderIdXPath;
+  // all 'order' elements, wherever they are in the response and whatever their namespace
+  private static final XPathExpression ORDER_XPATH =
+      XPathExpressionFactory.createXPathExpression("//*[local-name()='order']");
 
-  @Autowired
-  private WebServiceTemplate webServiceTemplate;
+  // the 'orderId' element anywhere below an 'order' element
+  private static final XPathExpression ORDER_ID_XPATH =
+      XPathExpressionFactory.createXPathExpression(".//*[local-name()='orderId']");
 
-  public OrderHistory getOrderHistory(String userId) throws IOException {
-    // create the request
-    ObjectFactory factory = new ObjectFactory();
-    GetOrderHistoryRequest getOrderHistoryRequest = factory.createGetOrderHistoryRequest();
-    getOrderHistoryRequest.setUserId(userId);
+  private final WebServiceTemplate webServiceTemplate;
 
-    // marshal the request
-    WebServiceMessage request = webServiceTemplate.getMessageFactory().createWebServiceMessage();
-    MarshallingUtils.marshal(webServiceTemplate.getMarshaller(), getOrderHistoryRequest, request);
+  public OrderHistoryClient(WebServiceTemplate webServiceTemplate) {
+    this.webServiceTemplate = webServiceTemplate;
+  }
 
-    // call the service
-    DOMResult responseResult = new DOMResult();
-    webServiceTemplate.sendSourceAndReceiveToResult(request.getPayloadSource(), responseResult);
+  public OrderHistory getOrderHistory(String userId) {
+    // create the request with the generated JAXB classes: the client writes this message
+    GetOrderHistoryRequest request = new ObjectFactory().createGetOrderHistoryRequest();
+    request.setUserId(userId);
+    Source requestPayload = new MarshallingSource(webServiceTemplate.getMarshaller(), request);
 
-    // extract the needed elements
-    List<Order> orders = orderXPath.evaluate(responseResult.getNode(), new NodeMapper<Order>() {
+    // receive the response as a DOM tree, instead of unmarshalling it
+    DOMResult responsePayload = new DOMResult();
+    webServiceTemplate.sendSourceAndReceiveToResult(requestPayload, responsePayload);
 
-      @Override
-      public Order mapNode(Node node, int nodeNum) {
-        // get the orderId
-        String orderId = orderIdXPath.evaluateAsString(node);
-        // create an order
-        return new Order(orderId);
-      }
-    });
+    // only take the elements we need: the orderId of each order
+    List<Order> orders = ORDER_XPATH.evaluate(responsePayload.getNode(),
+        (node, nodeNum) -> new Order(ORDER_ID_XPATH.evaluateAsString(node)));
 
-    OrderHistory result = new OrderHistory();
-    result.setOrders(orders);
-    LOGGER.info("found '{}' orders for userId='{}'", result.getOrders().size(), userId);
-
-    return result;
+    LOGGER.info("Client found orders={} for userId={}", orders, userId);
+    return new OrderHistory(orders);
   }
 }
