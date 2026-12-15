@@ -47,7 +47,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
-| [Spring WS Log HTTP Headers Example](spring-ws-log-http-headers/README.md) | Log the HTTP headers of requests and responses with client and endpoint interceptors | Being updated |
+| [Spring WS Log HTTP Headers Example](spring-ws-log-http-headers/README.md) | Log the HTTP headers of requests and responses with client and endpoint interceptors | Up to date |
 | [Spring WS Client Timeout Example](spring-ws-client-timeout/README.md) | Set a connection and read timeout on the client | Being updated |
 | [Spring WS Tolerant Reader Example](spring-ws-tolerant-reader/README.md) | Read only the data you need with XPath, so that client and endpoint keep working when the messages change | Being updated |
 

@@ -23,6 +23,7 @@
     <module>spring-ws-soapaction-header</module>
     <module>spring-ws-soap-header</module>
     <module>spring-ws-unit-test</module>
+    <module>spring-ws-log-http-headers</module>
   </modules>
 
 </project>

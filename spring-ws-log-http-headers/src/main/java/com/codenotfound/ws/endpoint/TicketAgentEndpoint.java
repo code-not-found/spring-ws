@@ -2,8 +2,6 @@ package com.codenotfound.ws.endpoint;
 
 import java.math.BigInteger;
 
-import javax.xml.bind.JAXBElement;
-
 import org.example.ticketagent.ObjectFactory;
 import org.example.ticketagent.TFlightsResponse;
 import org.example.ticketagent.TListFlights;
@@ -11,6 +9,8 @@ import org.springframework.ws.server.endpoint.annotation.Endpoint;
 import org.springframework.ws.server.endpoint.annotation.PayloadRoot;
 import org.springframework.ws.server.endpoint.annotation.RequestPayload;
 import org.springframework.ws.server.endpoint.annotation.ResponsePayload;
+
+import jakarta.xml.bind.JAXBElement;
 
 @Endpoint
 public class TicketAgentEndpoint {
