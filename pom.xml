@@ -22,6 +22,7 @@
     <module>spring-ws-wsdl-url-redirect</module>
     <module>spring-ws-soapaction-header</module>
     <module>spring-ws-soap-header</module>
+    <module>spring-ws-unit-test</module>
   </modules>
 
 </project>

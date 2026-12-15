@@ -41,7 +41,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
-| [Spring WS Unit Test Example](spring-ws-unit-test/README.md) | Test a client and an endpoint with the Spring WS mock server and client, and test them end to end | Being updated |
+| [Spring WS Unit Test Example](spring-ws-unit-test/README.md) | Test a client and an endpoint with the Spring WS mock server and client, and test them end to end | Up to date |
 
 ### Client and Server Features
 
