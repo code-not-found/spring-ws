@@ -102,7 +102,7 @@ We replace the defaults with our own `SecurityFilterChain`:
 
 * Every request needs an authenticated user, who logs in with HTTP basic authentication.
 * No HTTP session is created: the client sends its credentials with every request.
-* The CSRF protection does not apply to the web service path. The Spring Security documentation [recommends this](https://docs.spring.io/spring-security/reference/features/exploits/csrf.html#csrf-when) for services that are only used by non-browser clients.
+* The CSRF protection does not apply to the web service path. The Spring Security documentation [recommends this](https://docs.spring.io/spring-security/reference/features/exploits/csrf.html#csrf-when) for services that are only used by non-browser clients. Code analyzers such as SonarQube flag this as a security issue, so the `// NOSONAR` comment marks it as reviewed.
 
 ```java
 @Configuration
@@ -118,8 +118,9 @@ public class WebSecurityConfig {
         // the client sends its credentials with every request: no HTTP session needed
         .sessionManagement(
             session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-        // CSRF protection is for browsers: a web service client has no CSRF token
-        .csrf(csrf -> csrf.ignoringRequestMatchers("/codenotfound/ws/**"))
+        // CSRF protection is for browsers: a web service client has no CSRF token. Only SOAP
+        // clients call this path, never a browser, so ignoring CSRF is safe (Sonar java:S4502)
+        .csrf(csrf -> csrf.ignoringRequestMatchers("/codenotfound/ws/**")) // NOSONAR
         .build();
   }
 }

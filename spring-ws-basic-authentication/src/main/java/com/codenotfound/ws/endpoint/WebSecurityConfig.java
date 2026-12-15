@@ -20,8 +20,9 @@ public class WebSecurityConfig {
         // the client sends its credentials with every request: no HTTP session needed
         .sessionManagement(
             session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-        // CSRF protection is for browsers: a web service client has no CSRF token
-        .csrf(csrf -> csrf.ignoringRequestMatchers("/codenotfound/ws/**"))
+        // CSRF protection is for browsers: a web service client has no CSRF token. Only SOAP
+        // clients call this path, never a browser, so ignoring CSRF is safe (Sonar java:S4502)
+        .csrf(csrf -> csrf.ignoringRequestMatchers("/codenotfound/ws/**")) // NOSONAR
         .build();
   }
 }
