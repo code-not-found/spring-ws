@@ -142,7 +142,7 @@ We build and run our example using **Maven**. You do not need to install it: the
 
 Let's use [Spring Initializr](https://start.spring.io/) to generate our Maven project. The below link opens Spring Initializr with all the options of this example already filled in. The only dependency selected is **Spring Web Services**.
 
-**[Open the pre-filled Spring Initializr form](https://start.spring.io/#!type=maven-project&language=java&platformVersion=4.2.0&packaging=jar&jvmVersion=25&groupId=com.codenotfound&artifactId=spring-ws-hello-world&name=spring-ws-hello-world&description=Spring%20WS%20Hello%20World%20Example&packageName=com.codenotfound&dependencies=web-services)**
+**[Open the pre-filled Spring Initializr form](https://start.spring.io/#!type=maven-project&language=java&platformVersion=4.2.1&packaging=jar&jvmVersion=25&groupId=com.codenotfound&artifactId=spring-ws-hello-world&name=spring-ws-hello-world&description=Spring%20WS%20Hello%20World%20Example&packageName=com.codenotfound&dependencies=web-services)**
 
 Click `Generate` to generate and download the Spring Boot project template. At the root of the project, you'll find a `pom.xml` file which is the XML representation of the Maven project.
 
@@ -166,7 +166,7 @@ In the plugins section, you'll also find the [Spring Boot Maven Plugin](https://
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.2.0</version>
+    <version>4.2.1</version>
     <relativePath /> <!-- lookup parent from repository -->
   </parent>
 
@@ -503,7 +503,7 @@ The result is a successful build during which the embedded Tomcat is started and
   '  |____| .__|_| |_|_| |_\__, | / / / /
  =========|_|==============|___/=/_/_/_/
 
- :: Spring Boot ::                (v4.2.0)
+ :: Spring Boot ::                (v4.2.1)
 
 2026-12-14T22:31:34.405+01:00  INFO 10724 --- [           main] c.codenotfound.SpringWsApplicationTest   : Started SpringWsApplicationTest in 1.303 seconds (process running for 2.129)
 2026-12-14T22:31:34.794+01:00  INFO 10724 --- [           main] c.c.ws.client.HelloWorldClient           : Client sending person[firstName=John,lastName=Doe]
