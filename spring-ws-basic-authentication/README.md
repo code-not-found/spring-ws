@@ -31,8 +31,8 @@ flowchart TD
 
 Tools used:
 
-* Spring WS 5.1
-* Spring Security 7.2
+* Spring WS 5.1 (managed by Spring Boot)
+* Spring Security 7.2 (managed by Spring Boot)
 * Spring Boot 4.2
 * Java 25
 * Maven 3.10 (provided by the Maven wrapper)

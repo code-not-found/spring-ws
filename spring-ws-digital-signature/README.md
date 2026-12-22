@@ -27,8 +27,8 @@ flowchart TD
 
 Tools used:
 
-* Spring WS 5.1
-* Apache WSS4J 4.0
+* Spring WS 5.1 (managed by Spring Boot)
+* Apache WSS4J 4.0 (comes with Spring WS)
 * Spring Boot 4.2
 * Java 25
 * Maven 3.10 (provided by the Maven wrapper)

@@ -101,7 +101,7 @@ In this example we start from the below `helloworld.wsdl` file. It defines a Hel
 
 Tools used:
 
-* Spring WS 5.1
+* Spring WS 5.1 (managed by Spring Boot)
 * Spring Boot 4.2
 * Java 25
 * Maven 3.10 (provided by the Maven wrapper)
