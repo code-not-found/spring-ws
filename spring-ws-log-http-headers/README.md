@@ -1,5 +1,7 @@
 # Spring WS Log HTTP Headers Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-ws-log-http-headers/)._
+
 In this tutorial, you're going to learn how to log the HTTP headers of the messages that a [Spring Web Services](https://spring.io/projects/spring-ws) client and endpoint send and receive. We use [Spring Boot](https://spring.io/projects/spring-boot) and [Maven](https://maven.apache.org/).
 
 Let's get started.

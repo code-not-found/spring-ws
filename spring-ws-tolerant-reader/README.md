@@ -1,5 +1,7 @@
 # Spring WS Tolerant Reader Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-ws-tolerant-reader/)._
+
 In this tutorial, you're going to learn how to apply the tolerant reader pattern to a [Spring Web Services](https://spring.io/projects/spring-ws) client and endpoint, so that they keep working when the messages they receive change. We use [Spring Boot](https://spring.io/projects/spring-boot) and [Maven](https://maven.apache.org/), and test both sides with the Spring WS test support.
 
 Let's get started.

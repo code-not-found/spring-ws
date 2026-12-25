@@ -1,5 +1,7 @@
 # Spring WS Mutual Authentication Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-ws-mutual-authentication/)._
+
 In this tutorial, you're going to learn how to set up mutual authentication between a [Spring Web Services](https://spring.io/projects/spring-ws) client and endpoint: both prove their identity with a certificate. We use the SSL bundles of [Spring Boot](https://spring.io/projects/spring-boot), and [Maven](https://maven.apache.org/).
 
 Let's get started.

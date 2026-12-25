@@ -1,5 +1,7 @@
 # Spring WS Client Timeout Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-ws-client-timeout/)._
+
 In this tutorial, you're going to learn how to set a timeout on a [Spring Web Services](https://spring.io/projects/spring-ws) client, and how to handle the exception when the timeout occurs. We use [Spring Boot](https://spring.io/projects/spring-boot) and [Maven](https://maven.apache.org/).
 
 Let's get started.
