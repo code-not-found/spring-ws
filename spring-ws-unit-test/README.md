@@ -1,5 +1,7 @@
 # Spring WS Unit Test Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-ws-unit-test/)._
+
 In this tutorial, you're going to learn how to test a [Spring Web Services](https://spring.io/projects/spring-ws) client and endpoint, from fast unit tests with [Mockito](https://site.mockito.org/) to the test support that comes with Spring WS, and finally with an end-to-end integration test. We use [Spring Boot](https://spring.io/projects/spring-boot) and [Maven](https://maven.apache.org/).
 
 Let's get started.

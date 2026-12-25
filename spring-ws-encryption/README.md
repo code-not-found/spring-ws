@@ -1,5 +1,7 @@
 # Spring WS Encryption Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-ws-encryption/)._
+
 In this tutorial, you're going to learn how to encrypt the content of the SOAP messages between a [Spring Web Services](https://spring.io/projects/spring-ws) client and endpoint, and how to decrypt it, with WS-Security. We use [Spring Boot](https://spring.io/projects/spring-boot), [Apache WSS4J](https://ws.apache.org/wss4j/) and [Maven](https://maven.apache.org/).
 
 Let's get started.

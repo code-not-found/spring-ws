@@ -1,5 +1,7 @@
 # Spring WS Hello World Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-ws-hello-world/)._
+
 In this tutorial, you're going to learn how to create a [Spring Web Services](https://spring.io/projects/spring-ws) _Hello World_ example that uses [Spring Boot](https://spring.io/projects/spring-boot) and [Maven](https://maven.apache.org/). Starting from a WSDL file, you will build both a SOAP web service **endpoint** (the provider) and a **client** (the consumer), and you will verify the whole flow with an automated test.
 
 So if you're a Spring WS beginner, **you'll love this guide**.

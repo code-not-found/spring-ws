@@ -6,6 +6,8 @@
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=code-not-found_spring-ws&metric=coverage)](https://sonarcloud.io/summary/new_code?id=code-not-found_spring-ws)
 [![MIT licensed](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
+_These tutorials are also on [codenotfound.com](https://codenotfound.com/topics/spring-ws/)._
+
 Hands-on tutorials that get you up and running with [Spring Web Services](https://spring.io/projects/spring-ws) in record time.
 
 Every tutorial is a **self-contained Maven project** with detailed explanations, working source code and tests that prove it works. The explanation lives in the `README.md` of each folder, right next to the code it describes. Everything is built and tested on every change with **Spring Boot 4.2**, **Spring WS 5.1** and **Java 25**.

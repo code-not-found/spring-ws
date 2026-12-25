@@ -1,5 +1,7 @@
 # Spring WS Basic Authentication Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-ws-basic-authentication/)._
+
 In this tutorial, you're going to learn how to secure a [Spring Web Services](https://spring.io/projects/spring-ws) endpoint with basic authentication, and how to send the username and password from a Spring WS client. We use [Spring Boot](https://spring.io/projects/spring-boot), [Spring Security](https://spring.io/projects/spring-security) and [Maven](https://maven.apache.org/).
 
 Let's get started.

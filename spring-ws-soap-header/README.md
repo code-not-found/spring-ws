@@ -1,5 +1,7 @@
 # Spring WS SOAP Header Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-ws-soap-header/)._
+
 In this tutorial, you're going to learn how to add your own information to the header of a SOAP message on a [Spring Web Services](https://spring.io/projects/spring-ws) client, and how to read it in the endpoint with the `@SoapHeader` annotation. We use [Spring Boot](https://spring.io/projects/spring-boot) and [Maven](https://maven.apache.org/), and test both sides with the Spring WS test support.
 
 Let's get started.

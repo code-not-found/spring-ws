@@ -1,5 +1,7 @@
 # Spring WS WSDL URL Redirect Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-ws-wsdl-url-redirect/)._
+
 In this tutorial, you're going to learn how to make the WSDL of a [Spring Web Services](https://spring.io/projects/spring-ws) web service also available at the `?wsdl` address, using a servlet filter, [Spring Boot](https://spring.io/projects/spring-boot) and [Maven](https://maven.apache.org/).
 
 Let's get started.

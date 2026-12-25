@@ -1,5 +1,7 @@
 # Spring WS HTTPS Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-ws-https/)._
+
 In this tutorial, you're going to learn how to expose a [Spring Web Services](https://spring.io/projects/spring-ws) endpoint over HTTPS, and how to call it from a Spring WS client. We use the SSL bundles of [Spring Boot](https://spring.io/projects/spring-boot), and [Maven](https://maven.apache.org/).
 
 Let's get started.
